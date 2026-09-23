@@ -51,7 +51,7 @@
             <div class="flex justify-between items-center">
                 <div class="w-1/4">
                     <a href="index.php">
-                        <img src="{{asset('assets/images/logo.png')}}" alt="Logo" class="max-w-[200px]" />
+                        <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" class="max-w-[200px]" />
                     </a>
                 </div>
 
@@ -91,17 +91,35 @@
 
                     <div class="relative group">
                         <button class="text-2xl hover:text-primary">
+                            @auth
+                                <span
+                                    class="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full font-bold uppercase text-lg shadow-sm">
+                                    {{strtoupper(substr(Auth::user()->name,0,1))}}
+                                </span>
+                            @else
+                                <span
+                                    class="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full font-bold uppercase text-lg shadow-sm">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                            @endauth
                             <i class="fa-regular fa-user"></i>
-                            <!-- <span class="flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full font-bold uppercase text-lg shadow-sm">
-                            <i class="fa-regular fa-user"></i>
-                        </span> -->
                         </button>
                         <ul
                             class="absolute right-0 mt-2 w-40 bg-white border shadow-lg py-2 rounded opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                            <li><a href='login.php' class="block px-4 py-2 hover:bg-gray-100 text-sm">Sign In</a></li>
-                            <li><a href='My-Account.php' class="block px-4 py-2 hover:bg-gray-100 text-sm">My
-                                    Account</a></li>
-                            <li><a href="login.php" class="block px-4 py-2 hover:bg-gray-100 text-sm">Sign Out</a></li>
+                            @guest
+                                
+                            <li><a href='{{route("login")}}' class="block px-4 py-2 hover:bg-gray-100 text-sm">Sign In</a></li>
+                            <li><a href='{{route("register")}}' class="block px-4 py-2 hover:bg-gray-100 text-sm">Sign Up</a></li>
+                            @else
+
+                            <li><a href='{{Auth::user()->utype==='ADM' ? route("admin.index"): route("users.index")}}' class="block px-4 py-2 hover:bg-gray-100 text-sm">My Account</a></li>
+                            <li>
+                                <a href='{{route("logout")}}' onclick="event.preventDefault(); document.getElementById('logout-form').submit()" class="block px-4 py-2 hover:bg-gray-100 text-sm">Sign Out</a>
+                                <form method="POST" class="hidden" id="logout-form" action="{{route('logout')}}" class="hidden">
+                                    @csrf
+                                </form>
+                            </li>
+                            @endguest
                         </ul>
                     </div>
                 </div>
@@ -117,7 +135,7 @@
                 </button>
 
                 <a href="index.php">
-                    <img src="{{asset('assets/images/logo.png')}}" alt="Logo" class="max-w-[120px]" />
+                    <img src="{{ asset('assets/images/logo.png') }}" alt="Logo" class="max-w-[120px]" />
                 </a>
 
                 <div class="flex items-center space-x-5">
@@ -144,7 +162,8 @@
                                     class="block px-4 py-2 hover:bg-gray-100 text-sm text-gray-700">Checkout</a></li>
                             <li class="border-t border-gray-50 mt-1">
                                 <a href="login.php"
-                                    class="block px-4 py-2 hover:bg-gray-100 text-sm font-bold text-primary">Sign In</a>
+                                    class="block px-4 py-2 hover:bg-gray-100 text-sm font-bold text-primary">Sign
+                                    In</a>
                             </li>
                         </ul>
                     </div>
@@ -193,7 +212,7 @@
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div>
-                    <img src="{{asset('assets/images/logo-w.png')}}" alt="Logo" class="mb-6 max-w-[200px]" />
+                    <img src="{{ asset('assets/images/logo-w.png') }}" alt="Logo" class="mb-6 max-w-[200px]" />
                     <ul class="space-y-2 text-sm">
                         <li>ABC, Address Here, Country</li>
                         <li>Call Us: <a href="#" class="hover:text-primary transition">+000 000 0000</a></li>
@@ -246,7 +265,7 @@
 
             <div class="border-t border-gray-400 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
                 <p class="text-sm">&copy; 2026 Surfside Media All rights reserved.</p>
-                <img src="{{asset('assets/images/payment.png')}}" alt="Payment" class="mt-4 md:mt-0" />
+                <img src="{{ asset('assets/images/payment.png') }}" alt="Payment" class="mt-4 md:mt-0" />
             </div>
         </div>
     </footer>
